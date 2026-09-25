@@ -7534,6 +7534,7 @@ class ComputeManager(manager.Manager):
             # or 'disabled' though.
             return 'enabled' if enabled else 'disabled'
 
+    @messaging.expected_exceptions(NotImplementedError)
     @wrap_exception()
     def get_host_uptime(self, context):
         """Returns the result of calling "uptime" on the target host."""
